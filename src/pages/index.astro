@@ -1,7 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
-import LocalClock from "../components/LocalClock.astro";
 import WritingRows from "../components/WritingRows.astro";
+import YearJump from "../components/YearJump.astro";
 import { books } from "../data/books";
 import { principles } from "../data/principles";
 import { questions } from "../data/questions";
@@ -11,12 +11,24 @@ import { getWriting, groupByYear } from "../lib/writing";
 
 const writing = await getWriting();
 const groups = groupByYear(writing);
+const years = groups.map((group) => group.year);
 const shelfPreview = books.slice(0, 4);
+
+let writingOffset = 0;
+const writingGroups = groups.map((group) => {
+  const start = writingOffset;
+  writingOffset += group.entries.length;
+  return { ...group, start };
+});
 ---
 
 <Base current="home" markdownHref="/index.md">
   <section class="intro">
-    <h1>{site.name}</h1>
+    <div class="identity">
+      <h1>{site.name}</h1>
+      <p class="catalog-id">{site.catalog}</p>
+    </div>
+    <p class="place-line">{site.place.city}</p>
     {site.bio.map((paragraph) => <p>{paragraph}</p>)}
     <p class="intro-links">
       {
@@ -28,37 +40,45 @@ const shelfPreview = books.slice(0, 4);
         ))
       }
     </p>
-    <LocalClock />
   </section>
 
   <section class="section" id="writing">
-    <h2 class="section-title">Writing</h2>
+    <div class="section-head">
+      <h2 class="section-title">Writing</h2>
+      <YearJump years={years} />
+    </div>
     {
-      groups.map((group) => (
-        <div>
+      writingGroups.map((group) => (
+        <div class="year-block" id={`y-${group.year}`}>
           <p class="year-label">{group.year}</p>
-          <WritingRows entries={group.entries} />
+          <WritingRows entries={group.entries} start={group.start} />
         </div>
       ))
     }
   </section>
 
   <section class="section" id="questions">
-    <h2 class="section-title">Questions</h2>
+    <div class="section-head">
+      <h2 class="section-title">Questions</h2>
+    </div>
     <ul class="plain-list">
       {questions.map((item) => <li>{item}</li>)}
     </ul>
   </section>
 
   <section class="section" id="principles">
-    <h2 class="section-title">Notes on building</h2>
+    <div class="section-head">
+      <h2 class="section-title">Notes on building</h2>
+    </div>
     <ul class="plain-list">
       {principles.map((item) => <li>{item}</li>)}
     </ul>
   </section>
 
   <section class="section" id="work">
-    <h2 class="section-title">Work</h2>
+    <div class="section-head">
+      <h2 class="section-title">Work</h2>
+    </div>
     <p class="subhead">Presently</p>
     <div class="rows">
       {
@@ -90,17 +110,27 @@ const shelfPreview = books.slice(0, 4);
   </section>
 
   <section class="section" id="now">
-    <h2 class="section-title">Now</h2>
+    <div class="section-head">
+      <h2 class="section-title">Now</h2>
+    </div>
     <p>{work.now.body}</p>
     <p class="meta">Updated {work.now.updated}</p>
+    <p class="listening">
+      <span class="listen-dot" aria-hidden="true"></span>
+      <span class="listen-label">{site.listening.label}</span>
+      <span>{site.listening.title} ({site.listening.year})</span>
+    </p>
   </section>
 
   <section class="section" id="bookshelf">
-    <h2 class="section-title">Bookshelf</h2>
+    <div class="section-head">
+      <h2 class="section-title">Bookshelf</h2>
+    </div>
     <div class="rows">
       {
-        shelfPreview.map((book) => (
+        shelfPreview.map((book, index) => (
           <div class:list={["row", book.favorite ? "favorite" : ""]}>
+            <span class="row-index">{String(index + 1).padStart(2, "0")}</span>
             <div>
               <div class="row-title">{book.title}</div>
               <p class="row-detail">{book.author}</p>

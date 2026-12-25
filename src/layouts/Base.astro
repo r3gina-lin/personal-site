@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Chronometer from "../components/Chronometer.astro";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { site } from "../data/site";
 
@@ -29,7 +30,7 @@ const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
     <meta name="description" content={description} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
-    <meta property="og:title" content="Paper Notes" />
+    <meta property="og:title" content={pageTitle} />
     <meta property="og:image" content="/og.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -39,12 +40,7 @@ const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var theme =
-            stored === "light" || stored === "dark"
-              ? stored
-              : window.matchMedia("(prefers-color-scheme: dark)").matches
-                ? "dark"
-                : "light";
+          var theme = stored === "dark" ? "dark" : "light";
           document.documentElement.dataset.theme = theme;
         } catch (e) {
           document.documentElement.dataset.theme = "light";
@@ -61,18 +57,22 @@ const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
           <a href="/writing" aria-current={current === "writing" ? "page" : undefined}>Writing</a>
           <a href="/bookshelf" aria-current={current === "bookshelf" ? "page" : undefined}>Bookshelf</a>
         </nav>
-        <ThemeToggle />
+        <div class="topbar-end">
+          <Chronometer />
+          <ThemeToggle />
+        </div>
       </header>
       <main id="content">
         <slot />
       </main>
       <footer class="site-footer">
+        <p class="imprint">Cat. no. {site.catalog}</p>
         <div class="footer-links">
           {markdownHref ? <a href={markdownHref}>Markdown</a> : <a href="/index.md">Markdown</a>}
           <a href="/llms.txt">llms.txt</a>
           <a href="/colophon">Colophon</a>
-          <span>2026</span>
         </div>
+        <p class="imprint">Printed / updated {site.updated}</p>
       </footer>
     </div>
   </body>

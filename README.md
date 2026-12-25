@@ -6,7 +6,7 @@ Personal site. Copy lives in data and Markdown files so it can be edited without
 
 | What | Where |
 | --- | --- |
-| Name, bio, links, city, clock | `src/data/site.ts` |
+| Name, bio, links, city, chronometer, listening note | `src/data/site.ts` |
 | Questions | `src/data/questions.ts` |
 | Principles | `src/data/principles.ts` |
 | Work and the Now paragraph | `src/data/work.ts` |

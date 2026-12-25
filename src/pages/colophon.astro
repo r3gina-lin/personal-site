@@ -9,14 +9,15 @@ import { site } from "../data/site";
   markdownHref="/colophon.md"
 >
   <h1 class="page-title">Colophon</h1>
-  <p>A single column, small type, and files that can be edited without touching the layout.</p>
+  <p class="place-line">Cat. no. {site.catalog}</p>
+  <p>A single column, small monospace type, and files that can be edited without touching the layout.</p>
   <p>{site.colophon.stack}</p>
-  <p>{site.colophon.prose} throughout. {site.colophon.meta} for dates, years, and the clock.</p>
+  <p>{site.colophon.prose} throughout. {site.colophon.meta} for dates, years, and the chronometer.</p>
   <p>{site.colophon.palette}</p>
   <p>
-    Bio and links live in <span class="meta">src/data/site.ts</span>. Questions, principles, work, and the now paragraph live beside it in <span class="meta">src/data/</span>. Essays and notes live in <span class="meta">src/content/writing/</span>.
+    Bio, links, and the listening note live in <span class="meta">src/data/site.ts</span>. Questions, principles, work, and the now paragraph live beside it in <span class="meta">src/data/</span>. Essays and notes live in <span class="meta">src/content/writing/</span>.
   </p>
   <p>
-    The clock uses {site.place.city}. A plain-text version of the site is at <a href="/llms.txt">/llms.txt</a>.
+    The chronometer uses {site.place.city}. A plain-text version of the site is at <a href="/llms.txt">/llms.txt</a>.
   </p>
 </Base>

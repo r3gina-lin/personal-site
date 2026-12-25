@@ -10,10 +10,11 @@ import { books } from "../data/books";
   markdownHref="/bookshelf.md"
 >
   <h1 class="page-title">Bookshelf</h1>
-  <div class="rows">
+  <div class="rows" style="margin-top: 1.1rem;">
     {
-      books.map((book) => (
+      books.map((book, index) => (
         <div class:list={["row", book.favorite ? "favorite" : ""]}>
+          <span class="row-index">{String(index + 1).padStart(2, "0")}</span>
           <div>
             <div class="row-title">{book.title}</div>
             <p class="row-detail">
