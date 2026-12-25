@@ -1,8 +1,8 @@
 # Regina Lin
 
-Personal site, first version. The layout is real. The sentences are placeholder copy, labeled so they are easy to replace.
+Personal site. Copy lives in data and Markdown files so it can be edited without touching the layout.
 
-## Edit the filler
+## Edit the copy
 
 | What | Where |
 | --- | --- |

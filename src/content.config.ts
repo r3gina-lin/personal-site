@@ -11,7 +11,6 @@ const writing = defineCollection({
     format: z.enum(["essay", "note", "sketch"]),
     maturity: z.enum(["seedling", "budding", "evergreen"]),
     words: z.number().int().positive(),
-    placeholder: z.boolean().default(true),
   }),
 });
 

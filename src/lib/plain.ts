@@ -17,14 +17,12 @@ export async function homeMarkdown(): Promise<string> {
   return fence([
     `# ${site.name}`,
     "",
-    `> ${site.placeholderNotice}`,
-    "",
     ...site.bio.flatMap((paragraph) => [paragraph, ""]),
     "## Elsewhere",
     "",
-    ...site.links.map((link) => `- [${link.label}](${link.href})${link.placeholder ? " (placeholder)" : ""}`),
+    ...site.links.map((link) => `- [${link.label}](${link.href})`),
     "",
-    `Place: ${site.place.city} (${site.place.timezone})${site.place.placeholder ? " — placeholder" : ""}`,
+    `Place: ${site.place.city} (${site.place.timezone})`,
     "",
     "## Writing & research notes",
     "",
@@ -77,9 +75,7 @@ export async function writingIndexMarkdown(): Promise<string> {
   const writing = await getWriting();
   const groups = groupByYear(writing);
   return fence([
-    "# Writing & research notes",
-    "",
-    "> Placeholder index.",
+    "# Writing",
     "",
     ...groups.flatMap((group) => [
       `## ${group.year}`,
@@ -103,7 +99,7 @@ export function writingMarkdown(entry: WritingEntry): string {
     "",
     `> ${entry.data.description}`,
     "",
-    `${formatIsoDate(entry.data.date)} · ${entry.data.format} · ${entry.data.maturity} · ${entry.data.words} words${entry.data.placeholder ? " · placeholder copy" : ""}`,
+    `${formatIsoDate(entry.data.date)} · ${entry.data.format} · ${entry.data.maturity} · ${entry.data.words} words`,
     "",
     body,
   ]);
@@ -113,7 +109,7 @@ export function bookshelfMarkdown(): string {
   return fence([
     "# Bookshelf",
     "",
-    "> Placeholder reading list. Favorites are marked.",
+    "> Favorites are marked.",
     "",
     ...books.map(
       (book) =>
@@ -132,11 +128,9 @@ export function colophonMarkdown(): string {
     "",
     site.colophon.palette,
     "",
-    site.placeholderNotice,
-    "",
     "Edit `src/data/` and `src/content/writing/`.",
     "",
-    `Place: ${site.place.city}, ${site.place.timezone}. ${site.place.note}`,
+    `Place: ${site.place.city}, ${site.place.timezone}.`,
   ]);
 }
 
@@ -147,13 +141,11 @@ export async function llmsText(): Promise<string> {
     "",
     `> ${site.description}`,
     "",
-    site.placeholderNotice,
-    "",
     "## Pages",
     "",
     "- [Index](/): bio, writing, questions, principles, work, now, shelf",
     "- [Writing](/writing): dated notes and essays",
-    "- [Bookshelf](/bookshelf): placeholder reading list",
+    "- [Bookshelf](/bookshelf): reading list",
     "- [Colophon](/colophon): stack, type, palette, and where to edit copy",
     "",
     "## Writing",

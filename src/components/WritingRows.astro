@@ -1,0 +1,23 @@
+---
+import { formatMonthDay } from "../lib/dates";
+import type { WritingEntry } from "../lib/writing";
+
+interface Props {
+  entries: WritingEntry[];
+}
+
+const { entries } = Astro.props;
+---
+
+<div class="rows">
+  {
+    entries.map((entry) => (
+      <a class="row" href={`/writing/${entry.id}`}>
+        <span class="row-title">{entry.data.title}</span>
+        <span class="row-meta">
+          {entry.data.format} · {formatMonthDay(entry.data.date)}
+        </span>
+      </a>
+    ))
+  }
+</div>

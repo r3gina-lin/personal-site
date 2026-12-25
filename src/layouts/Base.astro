@@ -60,26 +60,18 @@ const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
           <a href="/" aria-current={current === "home" ? "page" : undefined}>Index</a>
           <a href="/writing" aria-current={current === "writing" ? "page" : undefined}>Writing</a>
           <a href="/bookshelf" aria-current={current === "bookshelf" ? "page" : undefined}>Bookshelf</a>
-          <a href="/colophon" aria-current={current === "colophon" ? "page" : undefined}>Colophon</a>
         </nav>
-        <div class="topbar-actions">
-          {markdownHref ? <a href={markdownHref}>Markdown</a> : null}
-          {markdownHref ? " · " : null}
-          <ThemeToggle />
-        </div>
+        <ThemeToggle />
       </header>
       <main id="content">
         <slot />
       </main>
       <footer class="site-footer">
-        <div class="margin-label">End</div>
-        <div>
-          <div class="footer-links">
-            <a href="/llms.txt">llms.txt</a>
-            <a href="/index.md">Markdown</a>
-            <a href="/colophon">Colophon</a>
-            <span>Placeholder copy · 2026</span>
-          </div>
+        <div class="footer-links">
+          {markdownHref ? <a href={markdownHref}>Markdown</a> : <a href="/index.md">Markdown</a>}
+          <a href="/llms.txt">llms.txt</a>
+          <a href="/colophon">Colophon</a>
+          <span>2026</span>
         </div>
       </footer>
     </div>
