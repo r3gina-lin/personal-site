@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { site } from "../data/site";
+---
+
+<Base
+  title="Colophon"
+  description="How this first version of Regina Lin’s site is made."
+  current="colophon"
+  markdownHref="/colophon.md"
+>
+  <section class="section" style="margin-top: 0;">
+    <div class="margin-label">Colophon</div>
+    <div class="section-body">
+      <h1>Colophon</h1>
+      <p>
+        This first version is a quiet reading site: one column, margin labels, and files you can edit without touching the layout.
+      </p>
+      <p><strong>Stack.</strong> {site.colophon.stack}</p>
+      <p><strong>Type.</strong> {site.colophon.prose} for prose. {site.colophon.meta} for dates, labels, and counts.</p>
+      <p><strong>Palette.</strong> {site.colophon.palette}</p>
+      <p>
+        <strong>Copy.</strong> {site.placeholderNotice} Bio and links live in <span class="mono">src/data/site.ts</span>.
+        Questions, principles, work, and the now paragraph live beside it in <span class="mono">src/data/</span>.
+        Essays and notes live in <span class="mono">src/content/writing/</span>.
+      </p>
+      <p>
+        <strong>Place.</strong> The clock uses {site.place.city} and {site.place.timezone}. {site.place.note}
+      </p>
+      <p>
+        A plain-text version of the site is at <a href="/llms.txt">/llms.txt</a>. Each page also has a Markdown twin.
+      </p>
+    </div>
+  </section>
+</Base>

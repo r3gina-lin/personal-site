@@ -1,0 +1,48 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Sidenote from "../../components/Sidenote.astro";
+import { formatIsoDate } from "../../lib/dates";
+import { getWriting } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  const entries = await getWriting();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  current="writing"
+  markdownHref={`/writing/${entry.id}.md`}
+>
+  <article class="section with-article" style="margin-top: 0;">
+    <div class="margin-label">
+      {entry.data.format}
+      <br />
+      {entry.data.maturity}
+    </div>
+    <div class="section-body">
+      <p><a class="back-link" href="/writing">Writing</a></p>
+      <header class="article-header">
+        <div class="article-kicker meta">
+          <time datetime={entry.data.date.toISOString()}>{formatIsoDate(entry.data.date)}</time>
+          <span>{entry.data.words} words</span>
+          {entry.data.placeholder ? <span>placeholder copy</span> : null}
+        </div>
+        <h1>{entry.data.title}</h1>
+        <p class="lede">{entry.data.description}</p>
+      </header>
+      <div class="prose">
+        <Content components={{ Sidenote }} />
+      </div>
+    </div>
+  </article>
+</Base>

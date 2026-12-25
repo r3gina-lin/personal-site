@@ -1,0 +1,37 @@
+---
+import Base from "../layouts/Base.astro";
+import { books } from "../data/books";
+---
+
+<Base
+  title="Bookshelf"
+  description="A placeholder reading list for Regina Lin’s personal site."
+  current="bookshelf"
+  markdownHref="/bookshelf.md"
+>
+  <section class="section" style="margin-top: 0;">
+    <div class="margin-label">Shelf</div>
+    <div class="section-body">
+      <h1>Bookshelf</h1>
+      <p class="lede">
+        A curated filler shelf. Favorites are marked. Replace the list in <span class="mono">src/data/books.ts</span>.
+      </p>
+      <p class="meta">{books.length} books · {books.filter((book) => book.favorite).length} favorites · placeholder</p>
+      <ul class="book-list">
+        {
+          books.map((book) => (
+            <li class:list={["book-row", book.favorite ? "favorite" : ""]}>
+              <div>
+                <p class="book-title">
+                  {book.title}
+                  <span class="meta"> · {book.author}</span>
+                </p>
+                <p class="book-note">{book.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,162 @@
+---
+import Base from "../layouts/Base.astro";
+import LocalClock from "../components/LocalClock.astro";
+import { books } from "../data/books";
+import { principles } from "../data/principles";
+import { questions } from "../data/questions";
+import { site } from "../data/site";
+import { work } from "../data/work";
+import { formatMonthDay } from "../lib/dates";
+import { getWriting, groupByYear } from "../lib/writing";
+
+const writing = await getWriting();
+const groups = groupByYear(writing);
+const shelfPreview = books.slice(0, 4);
+---
+
+<Base current="home" markdownHref="/index.md">
+  <p class="placeholder-banner">{site.placeholderNotice}</p>
+
+  <section class="section" style="margin-top: 0;">
+    <div class="margin-label">About</div>
+    <div class="section-body identity">
+      <h1>{site.name}</h1>
+      {site.bio.map((paragraph) => <p class="lede">{paragraph}</p>)}
+      <ul class="links">
+        {
+          site.links.map((link) => (
+            <li>
+              <a href={link.href}>
+                {link.label}
+                {link.placeholder ? " · placeholder" : ""}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LocalClock />
+    </div>
+  </section>
+
+  <section class="section" id="writing">
+    <div class="margin-label">Writing</div>
+    <div class="section-body">
+      <h2>Writing & research notes</h2>
+      <p class="meta">{writing.length} pieces · placeholder index</p>
+      <a class="more-link" href="/writing">Full writing index</a>
+    </div>
+  </section>
+
+  {
+    groups.map((group) => (
+      <section class="section year-section">
+        <div class="margin-label">{group.year}</div>
+        <div class="section-body">
+          {group.entries.map((entry) => (
+            <article class="entry">
+              <time class="entry-date" datetime={entry.data.date.toISOString()}>
+                {formatMonthDay(entry.data.date)}
+              </time>
+              <div>
+                <div class="entry-title">
+                  <a href={`/writing/${entry.id}`}>{entry.data.title}</a>
+                </div>
+                <p class="entry-desc">{entry.data.description}</p>
+                <p class="entry-meta">
+                  {entry.data.format} · {entry.data.maturity} · {entry.data.words} words
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <section class="section" id="questions">
+    <div class="margin-label">Questions</div>
+    <div class="section-body">
+      <h2>Things I’m thinking about</h2>
+      <ol class="question-list">
+        {questions.map((item) => <li>{item.text}</li>)}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="principles">
+    <div class="margin-label">Notes</div>
+    <div class="section-body">
+      <h2>Notes on building</h2>
+      <ul class="principle-list">
+        {principles.map((item) => <li>{item.text}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="work">
+    <div class="margin-label">Work</div>
+    <div class="section-body">
+      <h2>Work</h2>
+      <p class="subhead">Presently</p>
+      <ul class="work-list">
+        {
+          work.present.map((item) => (
+            <li class="work-row">
+              <div>
+                <p class="work-title">{item.title}</p>
+                <p class="work-detail">{item.detail}</p>
+              </div>
+              <span class="years">{item.years}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="subhead">Previously</p>
+      <ul class="work-list">
+        {
+          work.previous.map((item) => (
+            <li class="work-row">
+              <div>
+                <p class="work-title">{item.title}</p>
+                <p class="work-detail">{item.detail}</p>
+              </div>
+              <span class="years">{item.years}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" id="now">
+    <div class="margin-label">Now</div>
+    <div class="section-body">
+      <h2>{work.now.heading}</h2>
+      <p>{work.now.body}</p>
+      <p class="meta now-updated">Updated {work.now.updated}</p>
+    </div>
+  </section>
+
+  <section class="section" id="bookshelf">
+    <div class="margin-label">Shelf</div>
+    <div class="section-body">
+      <h2>Bookshelf</h2>
+      <ul class="book-list">
+        {
+          shelfPreview.map((book) => (
+            <li class:list={["book-row", book.favorite ? "favorite" : ""]}>
+              <div>
+                <p class="book-title">
+                  {book.title}
+                  <span class="meta"> · {book.author}</span>
+                </p>
+                <p class="book-note">{book.note}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="more-link" href="/bookshelf">Open the full shelf</a>
+    </div>
+  </section>
+</Base>

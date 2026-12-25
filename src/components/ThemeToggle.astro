@@ -1,0 +1,26 @@
+<button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch color theme">
+  <span data-theme-label>Dark</span>
+</button>
+
+<script>
+  const button = document.querySelector<HTMLButtonElement>("[data-theme-toggle]");
+  const label = document.querySelector<HTMLElement>("[data-theme-label]");
+
+  function currentTheme(): "light" | "dark" {
+    return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
+  }
+
+  function syncLabel() {
+    if (!label) return;
+    label.textContent = currentTheme() === "dark" ? "Light" : "Dark";
+  }
+
+  button?.addEventListener("click", () => {
+    const next = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    localStorage.setItem("theme", next);
+    syncLabel();
+  });
+
+  syncLabel();
+</script>
