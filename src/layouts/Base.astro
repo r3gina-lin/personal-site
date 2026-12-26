@@ -1,6 +1,5 @@
 ---
 import "../styles/global.css";
-import ThemeToggle from "../components/ThemeToggle.astro";
 import { site } from "../data/site";
 import { formatDayMonth } from "../lib/dates";
 
@@ -8,12 +7,13 @@ interface Props {
   title?: string;
   description?: string;
   current?: string;
+  chrome?: "index" | "inner";
 }
 
 const {
   title = site.title,
   description = site.description,
-  current,
+  chrome = "inner",
 } = Astro.props;
 
 const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
@@ -37,41 +37,31 @@ const today = new Date();
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>
-      (function () {
-        try {
-          var stored = localStorage.getItem("theme");
-          var theme = stored === "dark" || stored === "light"
-            ? stored
-            : window.matchMedia("(prefers-color-scheme: dark)").matches
-              ? "dark"
-              : "light";
-          document.documentElement.dataset.theme = theme;
-        } catch (e) {
-          document.documentElement.dataset.theme = "light";
-        }
-      })();
-    </script>
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <div class="shell">
-      <header class="topbar">
-        <a class="site-name" href="/">{site.name}</a>
-        <time class="today" datetime={today.toISOString().slice(0, 10)} data-today>
-          {formatDayMonth(today)}
-        </time>
-      </header>
-      <main id="content">
-        <slot />
-      </main>
-      <footer class="site-footer">
-        <a href="/now" aria-current={current === "now" ? "page" : undefined}>Now</a>
-        <a href="/bookshelf" aria-current={current === "bookshelf" ? "page" : undefined}>Bookshelf</a>
-        <a href="/colophon" aria-current={current === "colophon" ? "page" : undefined}>Colophon</a>
-        <ThemeToggle />
-      </footer>
-    </div>
+    {
+      chrome === "index" ? (
+        <div class="shell">
+          <header class="topbar">
+            <h1 class="site-name"><a href="/">{site.name}</a></h1>
+            <time class="today" datetime={today.toISOString().slice(0, 10)} data-today>
+              {formatDayMonth(today)}
+            </time>
+          </header>
+          <main id="content">
+            <slot />
+          </main>
+        </div>
+      ) : (
+        <div class="shell shell-inner">
+          <a class="site-name inner-name" href="/">{site.name}</a>
+          <main id="content">
+            <slot />
+          </main>
+        </div>
+      )
+    }
     <script is:inline>
       (function () {
         var stamp = document.querySelector("[data-today]");

@@ -9,16 +9,17 @@ export interface IndexItem {
 
 interface Props {
   label: string;
+  labelHref?: string;
   items: IndexItem[];
   bare?: boolean;
   plain?: boolean;
 }
 
-const { label, items, bare = false, plain = false } = Astro.props;
+const { label, labelHref, items, bare = false, plain = false } = Astro.props;
 ---
 
 <section class="index-section" data-plain={plain ? "" : undefined}>
-  <h2>{label}</h2>
+  <h2>{labelHref ? <a href={labelHref}>{label}</a> : label}</h2>
   <ul class="index-list">
     {
       items.map((item) => (

@@ -37,7 +37,6 @@ export const site = {
     stack: "Astro, with notes kept as Markdown and MDX.",
     prose: "Switzer",
     meta: "a Söhne-style neo-grotesk stack",
-    palette:
-      "Near-white #FDFDFC, near-black text, and a soft gray. Dark mode uses #111110 and warm off-white type.",
+    palette: "Near-white #FDFDFC, near-black text, and a soft gray.",
   },
 } as const;

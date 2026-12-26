@@ -11,8 +11,7 @@ const writing = await getWriting();
 const roles = [...work.present, ...work.previous];
 ---
 
-<Base current="home">
-  <h1 class="sr-only">{site.name}</h1>
+<Base current="home" chrome="index">
   <div class="index">
     <IndexList
       label="Work"
@@ -33,6 +32,7 @@ const roles = [...work.present, ...work.previous];
     />
     <IndexList
       label="Reading"
+      labelHref="/bookshelf"
       items={books.map((book) => ({
         name: book.title,
         note: book.author,
@@ -40,12 +40,16 @@ const roles = [...work.present, ...work.previous];
     />
     <IndexList
       label="Elsewhere"
-      items={site.links.map((link) => ({
-        name: link.label,
-        note: link.handle,
-        href: link.href,
-        external: link.href.startsWith("http"),
-      }))}
+      items={[
+        ...site.links.map((link) => ({
+          name: link.label,
+          note: link.handle,
+          href: link.href,
+          external: link.href.startsWith("http"),
+        })),
+        { name: "Now", href: "/now" },
+        { name: "Colophon", href: "/colophon" },
+      ]}
     />
   </div>
 </Base>

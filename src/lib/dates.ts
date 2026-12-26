@@ -26,3 +26,12 @@ export function formatLongDate(date: Date): string {
   }).format(date);
 }
 
+export function formatEssayDate(date: Date): string {
+  const day = date.getUTCDate();
+  const month = new Intl.DateTimeFormat("en-GB", {
+    month: "long",
+    timeZone: "UTC",
+  }).format(date);
+  return `${day} ${month}, ${date.getUTCFullYear()}`;
+}
+
