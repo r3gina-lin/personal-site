@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import PianoDoodle from "../components/PianoDoodle.astro";
+import ChaseDoodle from "../components/ChaseDoodle.astro";
 import { site } from "../data/site";
 import { formatDayMonth } from "../lib/dates";
 
@@ -63,6 +64,7 @@ const today = new Date();
       )
     }
     <PianoDoodle />
+    <ChaseDoodle />
     <script is:inline>
       (function () {
         var stamp = document.querySelector("[data-today]");
