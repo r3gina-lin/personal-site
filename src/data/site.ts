@@ -35,8 +35,8 @@ export const site = {
   },
   colophon: {
     stack: "Astro, with notes kept as Markdown and MDX.",
-    prose: "Switzer",
-    meta: "a Söhne-style neo-grotesk stack",
+    prose: "Satoshi",
+    meta: "tabular figures for the dates",
     palette: "Near-white #FDFDFC, near-black text, and a soft gray.",
   },
 } as const;
