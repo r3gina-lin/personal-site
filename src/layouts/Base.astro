@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import ThemeToggle from "../components/ThemeToggle.astro";
 import { site } from "../data/site";
+import { formatDayMonth } from "../lib/dates";
 
 interface Props {
   title?: string;
@@ -16,6 +17,7 @@ const {
 } = Astro.props;
 
 const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
+const today = new Date();
 ---
 
 <!doctype html>
@@ -39,7 +41,11 @@ const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
       (function () {
         try {
           var stored = localStorage.getItem("theme");
-          var theme = stored === "dark" ? "dark" : "light";
+          var theme = stored === "dark" || stored === "light"
+            ? stored
+            : window.matchMedia("(prefers-color-scheme: dark)").matches
+              ? "dark"
+              : "light";
           document.documentElement.dataset.theme = theme;
         } catch (e) {
           document.documentElement.dataset.theme = "light";
@@ -52,21 +58,31 @@ const pageTitle = title === site.title ? title : `${title} · ${site.name}`;
     <div class="shell">
       <header class="topbar">
         <a class="site-name" href="/">{site.name}</a>
-        <nav aria-label="Primary">
-          <a href="/writing" aria-current={current === "writing" ? "page" : undefined}>Writing</a>
-          <a href="/bookshelf" aria-current={current === "bookshelf" ? "page" : undefined}>Bookshelf</a>
-          <ThemeToggle />
-        </nav>
+        <time class="today" datetime={today.toISOString().slice(0, 10)} data-today>
+          {formatDayMonth(today)}
+        </time>
       </header>
       <main id="content">
         <slot />
       </main>
       <footer class="site-footer">
-        <div class="footer-links">
-          <a href="/now" aria-current={current === "now" ? "page" : undefined}>Now</a>
-          <a href="/colophon">Colophon</a>
-        </div>
+        <a href="/now" aria-current={current === "now" ? "page" : undefined}>Now</a>
+        <a href="/bookshelf" aria-current={current === "bookshelf" ? "page" : undefined}>Bookshelf</a>
+        <a href="/colophon" aria-current={current === "colophon" ? "page" : undefined}>Colophon</a>
+        <ThemeToggle />
       </footer>
     </div>
+    <script is:inline>
+      (function () {
+        var stamp = document.querySelector("[data-today]");
+        if (!stamp) return;
+        var now = new Date();
+        stamp.textContent = new Intl.DateTimeFormat("en-GB", {
+          day: "numeric",
+          month: "long",
+        }).format(now);
+        stamp.setAttribute("datetime", now.toISOString().slice(0, 10));
+      })();
+    </script>
   </body>
 </html>

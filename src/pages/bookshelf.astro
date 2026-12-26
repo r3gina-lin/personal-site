@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import IndexList from "../components/IndexList.astro";
 import { books } from "../data/books";
 ---
 
@@ -8,19 +9,13 @@ import { books } from "../data/books";
   description="A reading list from Regina Lin."
   current="bookshelf"
 >
-  <h1 class="page-title">Bookshelf</h1>
-  <div class="rows">
-    {
-      books.map((book) => (
-        <div class="row">
-          <div>
-            <div class="row-title">{book.title}</div>
-            <p class="row-detail">
-              {book.author} · {book.note}
-            </p>
-          </div>
-        </div>
-      ))
-    }
+  <div class="index">
+    <IndexList
+      label="Reading"
+      items={books.map((book) => ({
+        name: book.title,
+        note: book.author,
+      }))}
+    />
   </div>
 </Base>

@@ -1,23 +1,51 @@
 ---
 import Base from "../layouts/Base.astro";
-import WritingRows from "../components/WritingRows.astro";
+import IndexList from "../components/IndexList.astro";
+import { books } from "../data/books";
 import { site } from "../data/site";
+import { work } from "../data/work";
+import { formatMonthYear } from "../lib/dates";
 import { getWriting } from "../lib/writing";
 
 const writing = await getWriting();
+const roles = [...work.present, ...work.previous];
 ---
 
 <Base current="home">
-  <section class="intro">
-    <h1 class="sr-only">{site.name}</h1>
-    {site.bio.map((paragraph) => <p>{paragraph}</p>)}
-    <p class="intro-links">
-      {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
-    </p>
-  </section>
-
-  <section class="section" id="writing">
-    <h2 class="section-title">Writing</h2>
-    <WritingRows entries={writing} />
-  </section>
+  <h1 class="sr-only">{site.name}</h1>
+  <div class="index">
+    <IndexList
+      label="Work"
+      items={roles.map((item) => ({
+        name: item.title,
+        note: item.detail,
+        when: item.years,
+      }))}
+    />
+    <IndexList
+      label="Writing"
+      bare
+      items={writing.map((entry) => ({
+        name: entry.data.title,
+        href: `/writing/${entry.id}`,
+        when: formatMonthYear(entry.data.date),
+      }))}
+    />
+    <IndexList
+      label="Reading"
+      items={books.map((book) => ({
+        name: book.title,
+        note: book.author,
+      }))}
+    />
+    <IndexList
+      label="Elsewhere"
+      items={site.links.map((link) => ({
+        name: link.label,
+        note: link.handle,
+        href: link.href,
+        external: link.href.startsWith("http"),
+      }))}
+    />
+  </div>
 </Base>

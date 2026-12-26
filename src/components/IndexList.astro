@@ -1,0 +1,58 @@
+---
+export interface IndexItem {
+  name: string;
+  note?: string;
+  when?: string;
+  href?: string;
+  external?: boolean;
+}
+
+interface Props {
+  label: string;
+  items: IndexItem[];
+  bare?: boolean;
+  plain?: boolean;
+}
+
+const { label, items, bare = false, plain = false } = Astro.props;
+---
+
+<section class="index-section" data-plain={plain ? "" : undefined}>
+  <h2>{label}</h2>
+  <ul class="index-list">
+    {
+      items.map((item) => (
+        <li>
+          <div class="line">
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                <span class="name">{item.name}</span>
+                {item.note && !bare && (
+                  <>
+                    <span class="comma">, </span>
+                    <span class="note">{item.note}</span>
+                  </>
+                )}
+              </a>
+            ) : (
+              <span class="line-text">
+                <span class="name">{item.name}</span>
+                {item.note && !bare && (
+                  <>
+                    <span class="comma">, </span>
+                    <span class="note">{item.note}</span>
+                  </>
+                )}
+              </span>
+            )}
+            {item.when && <span class="when">{item.when}</span>}
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+</section>

@@ -12,21 +12,29 @@ function fence(lines: Array<string | undefined | false>): string {
 
 export async function homeMarkdown(): Promise<string> {
   const writing = await getWriting();
+  const roles = [...work.present, ...work.previous];
 
   return fence([
     `# ${site.name}`,
     "",
-    ...site.bio.flatMap((paragraph) => [paragraph, ""]),
-    "## Elsewhere",
+    "## Work",
     "",
-    ...site.links.map((link) => `- [${link.label}](${link.href})`),
+    ...roles.map((item) => `- ${item.title}, ${item.detail} (${item.years})`),
     "",
     "## Writing",
     "",
     ...writing.map(
       (entry) =>
-        `- ${formatIsoDate(entry.data.date)} · [${entry.data.title}](/writing/${entry.id}) — ${entry.data.description}`,
+        `- [${entry.data.title}](/writing/${entry.id}) (${formatIsoDate(entry.data.date)})`,
     ),
+    "",
+    "## Reading",
+    "",
+    ...books.map((book) => `- ${book.title}, ${book.author}`),
+    "",
+    "## Elsewhere",
+    "",
+    ...site.links.map((link) => `- [${link.label}](${link.href}), ${link.handle}`),
     "",
     "Now: /now",
     "Bookshelf: /bookshelf",
@@ -87,16 +95,6 @@ export function nowMarkdown(): string {
     "## Notes on building",
     "",
     ...principles.map((item) => `- ${item}`),
-    "",
-    "## Work",
-    "",
-    "### Presently",
-    "",
-    ...work.present.map((item) => `- ${item.title} (${item.years}) — ${item.detail}`),
-    "",
-    "### Previously",
-    "",
-    ...work.previous.map((item) => `- ${item.title} (${item.years}) — ${item.detail}`),
   ]);
 }
 
@@ -123,9 +121,9 @@ export async function llmsText(): Promise<string> {
     "",
     "## Pages",
     "",
-    "- [Index](/): bio and writing",
+    "- [Index](/): work, writing, reading, and links",
     "- [Writing](/writing): dated notes and essays",
-    "- [Now](/now): questions, notes, work, and what I’m doing now",
+    "- [Now](/now): questions, notes, and what I’m doing now",
     "- [Bookshelf](/bookshelf): reading list",
     "- [Colophon](/colophon): stack, type, palette, and where to edit copy",
     "",

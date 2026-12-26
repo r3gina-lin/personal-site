@@ -1,5 +1,6 @@
 ---
 import Base from "../layouts/Base.astro";
+import IndexList from "../components/IndexList.astro";
 import { principles } from "../data/principles";
 import { questions } from "../data/questions";
 import { site } from "../data/site";
@@ -11,54 +12,33 @@ import { work } from "../data/work";
   description="What Regina Lin is doing now."
   current="now"
 >
-  <h1 class="page-title">Now</h1>
-  <p>{work.now.body}</p>
-  <p class="meta">Updated {work.now.updated}</p>
-  <p class="meta">{site.listening.title} ({site.listening.year})</p>
-
-  <section class="section">
-    <h2 class="section-title">Questions</h2>
-    <ul class="plain-list">
-      {questions.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2 class="section-title">Notes on building</h2>
-    <ul class="plain-list">
-      {principles.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
-  <section class="section">
-    <h2 class="section-title">Work</h2>
-    <p class="subhead">Presently</p>
-    <div class="rows">
-      {
-        work.present.map((item) => (
-          <div class="row">
-            <div>
-              <div class="row-title">{item.title}</div>
-              <p class="row-detail">{item.detail}</p>
-            </div>
-            <span class="years">{item.years}</span>
-          </div>
-        ))
-      }
-    </div>
-    <p class="subhead">Previously</p>
-    <div class="rows">
-      {
-        work.previous.map((item) => (
-          <div class="row">
-            <div>
-              <div class="row-title">{item.title}</div>
-              <p class="row-detail">{item.detail}</p>
-            </div>
-            <span class="years">{item.years}</span>
-          </div>
-        ))
-      }
-    </div>
-  </section>
+  <div class="index">
+    <IndexList
+      label="Now"
+      items={[
+        {
+          name: "This season",
+          note: work.now.body,
+          when: work.now.updated,
+        },
+        {
+          name: "Listening",
+          note: site.listening.title,
+          when: site.listening.year,
+        },
+      ]}
+    />
+    <IndexList
+      label="Questions"
+      bare
+      plain
+      items={questions.map((item) => ({ name: item }))}
+    />
+    <IndexList
+      label="Notes"
+      bare
+      plain
+      items={principles.map((item) => ({ name: item }))}
+    />
+  </div>
 </Base>

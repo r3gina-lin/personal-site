@@ -1,6 +1,6 @@
 /**
  * Site-wide copy and links.
- * Edit this file to replace the bio, listening note, and outbound links.
+ * Edit this file to replace the listening note and outbound links.
  */
 
 export const site = {
@@ -15,14 +15,17 @@ export const site = {
   links: [
     {
       label: "X",
+      handle: "@reggitales",
       href: "https://x.com/reggitales",
     },
     {
       label: "GitHub",
+      handle: "github.com",
       href: "https://github.com/",
     },
     {
       label: "Email",
+      handle: "hello@example.com",
       href: "mailto:hello@example.com",
     },
   ],
@@ -35,6 +38,6 @@ export const site = {
     prose: "Switzer",
     meta: "a Söhne-style neo-grotesk stack",
     palette:
-      "Off-white #FAF9F7, warm-black text, and soft gray. Dark mode uses #111110 and #EAE9E6.",
+      "Near-white #FDFDFC, near-black text, and a soft gray. Dark mode uses #111110 and warm off-white type.",
   },
 } as const;

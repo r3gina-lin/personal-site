@@ -1,6 +1,7 @@
 ---
 import Base from "../../layouts/Base.astro";
-import WritingRows from "../../components/WritingRows.astro";
+import IndexList from "../../components/IndexList.astro";
+import { formatMonthYear } from "../../lib/dates";
 import { getWriting } from "../../lib/writing";
 
 const writing = await getWriting();
@@ -11,6 +12,15 @@ const writing = await getWriting();
   description="Writing and research notes by Regina Lin."
   current="writing"
 >
-  <h1 class="page-title">Writing</h1>
-  <WritingRows entries={writing} />
+  <div class="index">
+    <IndexList
+      label="Writing"
+      bare
+      items={writing.map((entry) => ({
+        name: entry.data.title,
+        href: `/writing/${entry.id}`,
+        when: formatMonthYear(entry.data.date),
+      }))}
+    />
+  </div>
 </Base>
