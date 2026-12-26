@@ -653,6 +653,29 @@ h1.site-name,
   }
 }
 
+.piano-doodle {
+  position: fixed;
+  right: 1.15rem;
+  bottom: 0.8rem;
+  z-index: 3;
+  width: 8.6rem;
+  pointer-events: none;
+}
+
+.piano-doodle svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 959px) {
+  .piano-doodle {
+    position: static;
+    width: 6.6rem;
+    margin: 2.4rem 1.5rem 1.4rem auto;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;
