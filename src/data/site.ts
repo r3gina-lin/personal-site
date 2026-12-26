@@ -1,13 +1,11 @@
 /**
  * Site-wide copy and links.
- * Edit this file to replace the bio, city, listening note, and outbound links.
+ * Edit this file to replace the bio, listening note, and outbound links.
  */
 
 export const site = {
   name: "Regina Lin",
   title: "Regina Lin",
-  catalog: "RL-01",
-  updated: "2026",
   description:
     "Regina Lin writes about building companies, research habits, and small teams.",
   bio: [
@@ -28,20 +26,15 @@ export const site = {
       href: "mailto:hello@example.com",
     },
   ],
-  place: {
-    city: "San Francisco",
-    timezone: "America/Los_Angeles",
-  },
   listening: {
-    label: "Listening",
     title: "Bill Evans — Peace Piece",
     year: "1958",
   },
   colophon: {
     stack: "Astro, with notes kept as Markdown and MDX.",
-    prose: "IBM Plex Mono",
-    meta: "IBM Plex Mono, with tabular figures",
+    prose: "Switzer",
+    meta: "a Söhne-style neo-grotesk stack",
     palette:
-      "Archival off-white #F9F8F6, warm-black text, muted gray, hairline rules, and a single cobalt accent. Dark mode uses #10100F and #EAE7E0.",
+      "Off-white #FAF9F7, warm-black text, and soft gray. Dark mode uses #111110 and #EAE9E6.",
   },
 } as const;

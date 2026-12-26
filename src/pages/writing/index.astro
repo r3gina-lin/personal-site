@@ -1,37 +1,16 @@
 ---
 import Base from "../../layouts/Base.astro";
 import WritingRows from "../../components/WritingRows.astro";
-import YearJump from "../../components/YearJump.astro";
-import { getWriting, groupByYear } from "../../lib/writing";
+import { getWriting } from "../../lib/writing";
 
 const writing = await getWriting();
-const groups = groupByYear(writing);
-const years = groups.map((group) => group.year);
-
-let writingOffset = 0;
-const writingGroups = groups.map((group) => {
-  const start = writingOffset;
-  writingOffset += group.entries.length;
-  return { ...group, start };
-});
 ---
 
 <Base
   title="Writing"
   description="Writing and research notes by Regina Lin."
   current="writing"
-  markdownHref="/writing.md"
 >
-  <div class="section-head">
-    <h1 class="page-title">Writing</h1>
-    <YearJump years={years} />
-  </div>
-  {
-    writingGroups.map((group) => (
-      <section class="year-block" id={`y-${group.year}`} style="margin-top: 1.25rem;">
-        <p class="year-label">{group.year}</p>
-        <WritingRows entries={group.entries} start={group.start} />
-      </section>
-    ))
-  }
+  <h1 class="page-title">Writing</h1>
+  <WritingRows entries={writing} />
 </Base>

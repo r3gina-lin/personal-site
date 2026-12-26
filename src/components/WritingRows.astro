@@ -1,24 +1,20 @@
 ---
-import { formatCatalogDate } from "../lib/dates";
+import { formatMonthYear } from "../lib/dates";
 import type { WritingEntry } from "../lib/writing";
 
 interface Props {
   entries: WritingEntry[];
-  start?: number;
 }
 
-const { entries, start = 0 } = Astro.props;
+const { entries } = Astro.props;
 ---
 
 <div class="rows">
   {
-    entries.map((entry, index) => (
+    entries.map((entry) => (
       <a class="row" href={`/writing/${entry.id}`}>
-        <span class="row-index">{String(start + index + 1).padStart(2, "0")}</span>
         <span class="row-title">{entry.data.title}</span>
-        <span class="row-meta">
-          {entry.data.format}  {formatCatalogDate(entry.data.date)}
-        </span>
+        <span class="row-meta">{formatMonthYear(entry.data.date)}</span>
       </a>
     ))
   }

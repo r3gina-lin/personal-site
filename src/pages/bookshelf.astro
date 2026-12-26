@@ -7,14 +7,12 @@ import { books } from "../data/books";
   title="Bookshelf"
   description="A reading list from Regina Lin."
   current="bookshelf"
-  markdownHref="/bookshelf.md"
 >
   <h1 class="page-title">Bookshelf</h1>
-  <div class="rows" style="margin-top: 1.1rem;">
+  <div class="rows">
     {
-      books.map((book, index) => (
-        <div class:list={["row", book.favorite ? "favorite" : ""]}>
-          <span class="row-index">{String(index + 1).padStart(2, "0")}</span>
+      books.map((book) => (
+        <div class="row">
           <div>
             <div class="row-title">{book.title}</div>
             <p class="row-detail">

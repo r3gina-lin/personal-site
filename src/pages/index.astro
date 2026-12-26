@@ -1,144 +1,23 @@
 ---
 import Base from "../layouts/Base.astro";
 import WritingRows from "../components/WritingRows.astro";
-import YearJump from "../components/YearJump.astro";
-import { books } from "../data/books";
-import { principles } from "../data/principles";
-import { questions } from "../data/questions";
 import { site } from "../data/site";
-import { work } from "../data/work";
-import { getWriting, groupByYear } from "../lib/writing";
+import { getWriting } from "../lib/writing";
 
 const writing = await getWriting();
-const groups = groupByYear(writing);
-const years = groups.map((group) => group.year);
-const shelfPreview = books.slice(0, 4);
-
-let writingOffset = 0;
-const writingGroups = groups.map((group) => {
-  const start = writingOffset;
-  writingOffset += group.entries.length;
-  return { ...group, start };
-});
 ---
 
-<Base current="home" markdownHref="/index.md">
+<Base current="home">
   <section class="intro">
-    <div class="identity">
-      <h1>{site.name}</h1>
-      <p class="catalog-id">{site.catalog}</p>
-    </div>
-    <p class="place-line">{site.place.city}</p>
+    <h1 class="sr-only">{site.name}</h1>
     {site.bio.map((paragraph) => <p>{paragraph}</p>)}
     <p class="intro-links">
-      {
-        site.links.map((link, index) => (
-          <>
-            {index > 0 ? " · " : null}
-            <a href={link.href}>{link.label}</a>
-          </>
-        ))
-      }
+      {site.links.map((link) => <a href={link.href}>{link.label}</a>)}
     </p>
   </section>
 
   <section class="section" id="writing">
-    <div class="section-head">
-      <h2 class="section-title">Writing</h2>
-      <YearJump years={years} />
-    </div>
-    {
-      writingGroups.map((group) => (
-        <div class="year-block" id={`y-${group.year}`}>
-          <p class="year-label">{group.year}</p>
-          <WritingRows entries={group.entries} start={group.start} />
-        </div>
-      ))
-    }
-  </section>
-
-  <section class="section" id="questions">
-    <div class="section-head">
-      <h2 class="section-title">Questions</h2>
-    </div>
-    <ul class="plain-list">
-      {questions.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
-  <section class="section" id="principles">
-    <div class="section-head">
-      <h2 class="section-title">Notes on building</h2>
-    </div>
-    <ul class="plain-list">
-      {principles.map((item) => <li>{item}</li>)}
-    </ul>
-  </section>
-
-  <section class="section" id="work">
-    <div class="section-head">
-      <h2 class="section-title">Work</h2>
-    </div>
-    <p class="subhead">Presently</p>
-    <div class="rows">
-      {
-        work.present.map((item) => (
-          <div class="row split">
-            <div>
-              <div class="row-title">{item.title}</div>
-              <p class="row-detail">{item.detail}</p>
-            </div>
-            <span class="years">{item.years}</span>
-          </div>
-        ))
-      }
-    </div>
-    <p class="subhead">Previously</p>
-    <div class="rows">
-      {
-        work.previous.map((item) => (
-          <div class="row split">
-            <div>
-              <div class="row-title">{item.title}</div>
-              <p class="row-detail">{item.detail}</p>
-            </div>
-            <span class="years">{item.years}</span>
-          </div>
-        ))
-      }
-    </div>
-  </section>
-
-  <section class="section" id="now">
-    <div class="section-head">
-      <h2 class="section-title">Now</h2>
-    </div>
-    <p>{work.now.body}</p>
-    <p class="meta">Updated {work.now.updated}</p>
-    <p class="listening">
-      <span class="listen-dot" aria-hidden="true"></span>
-      <span class="listen-label">{site.listening.label}</span>
-      <span>{site.listening.title} ({site.listening.year})</span>
-    </p>
-  </section>
-
-  <section class="section" id="bookshelf">
-    <div class="section-head">
-      <h2 class="section-title">Bookshelf</h2>
-    </div>
-    <div class="rows">
-      {
-        shelfPreview.map((book, index) => (
-          <div class:list={["row", book.favorite ? "favorite" : ""]}>
-            <span class="row-index">{String(index + 1).padStart(2, "0")}</span>
-            <div>
-              <div class="row-title">{book.title}</div>
-              <p class="row-detail">{book.author}</p>
-            </div>
-          </div>
-        ))
-      }
-    </div>
-    <a class="more-link" href="/bookshelf">All books</a>
+    <h2 class="section-title">Writing</h2>
+    <WritingRows entries={writing} />
   </section>
 </Base>

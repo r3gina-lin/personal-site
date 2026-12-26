@@ -2,7 +2,7 @@
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Sidenote from "../../components/Sidenote.astro";
-import { formatCatalogDate } from "../../lib/dates";
+import { formatLongDate } from "../../lib/dates";
 import { getWriting } from "../../lib/writing";
 
 export async function getStaticPaths() {
@@ -21,15 +21,13 @@ const { Content } = await render(entry);
   title={entry.data.title}
   description={entry.data.description}
   current="writing"
-  markdownHref={`/writing/${entry.id}.md`}
 >
   <article>
     <a class="back-link" href="/writing">Writing</a>
     <header class="article-header">
-      <div class="article-kicker meta">
-        <time datetime={entry.data.date.toISOString()}>{formatCatalogDate(entry.data.date)}</time>
-        <span>{entry.data.format}</span>
-      </div>
+      <p class="article-kicker meta">
+        <time datetime={entry.data.date.toISOString()}>{formatLongDate(entry.data.date)}</time>
+      </p>
       <h1 class="article-title">{entry.data.title}</h1>
       <p class="article-desc">{entry.data.description}</p>
     </header>
