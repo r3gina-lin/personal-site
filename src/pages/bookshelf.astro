@@ -1,0 +1,21 @@
+---
+import Base from "../layouts/Base.astro";
+import IndexList from "../components/IndexList.astro";
+import { books } from "../data/books";
+---
+
+<Base
+  title="Bookshelf"
+  description="A reading list from Regina Lin."
+  current="bookshelf"
+>
+  <div class="index">
+    <IndexList
+      label="Reading"
+      items={books.map((book) => ({
+        name: book.title,
+        note: book.author,
+      }))}
+    />
+  </div>
+</Base>

@@ -1,0 +1,66 @@
+---
+import { render } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import Sidenote from "../../components/Sidenote.astro";
+import { formatEssayDate } from "../../lib/dates";
+import { getWriting } from "../../lib/writing";
+
+export async function getStaticPaths() {
+  const entries = await getWriting();
+  return entries.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+
+<Base
+  title={entry.data.title}
+  description={entry.data.description}
+  current="writing"
+  chrome="inner"
+>
+  <article>
+    <header class="article-header">
+      <h1 class="article-title">{entry.data.title}</h1>
+      <time class="article-date" datetime={entry.data.date.toISOString()}>
+        {formatEssayDate(entry.data.date)}
+      </time>
+    </header>
+    <div class="prose">
+      <Content components={{ Sidenote }} />
+    </div>
+  </article>
+  <script is:inline>
+    (function () {
+      var notes = Array.prototype.slice.call(document.querySelectorAll(".sidenote"));
+      if (!notes.length) return;
+      var list = document.createElement("ol");
+      notes.forEach(function (note, index) {
+        var n = String(index + 1);
+        var id = "note-" + n;
+        var ref = document.createElement("sup");
+        ref.className = "footnote-ref";
+        var link = document.createElement("a");
+        link.href = "#" + id;
+        link.textContent = n;
+        ref.appendChild(link);
+        var text = (note.textContent || "").replace(/^\s*\d+\s*/, "").trim();
+        note.replaceWith(ref);
+        var item = document.createElement("li");
+        item.id = id;
+        item.textContent = text;
+        list.appendChild(item);
+      });
+      var section = document.createElement("section");
+      section.className = "footnotes";
+      section.setAttribute("aria-label", "Notes");
+      section.appendChild(list);
+      var prose = document.querySelector(".prose");
+      if (prose) prose.appendChild(section);
+    })();
+  </script>
+</Base>

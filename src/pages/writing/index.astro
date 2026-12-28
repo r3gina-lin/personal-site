@@ -1,0 +1,26 @@
+---
+import Base from "../../layouts/Base.astro";
+import IndexList from "../../components/IndexList.astro";
+import { formatMonthYear } from "../../lib/dates";
+import { getWriting } from "../../lib/writing";
+
+const writing = await getWriting();
+---
+
+<Base
+  title="Writing"
+  description="Writing and research notes by Regina Lin."
+  current="writing"
+>
+  <div class="index">
+    <IndexList
+      label="Writing"
+      bare
+      items={writing.map((entry) => ({
+        name: entry.data.title,
+        href: `/writing/${entry.id}`,
+        when: formatMonthYear(entry.data.date),
+      }))}
+    />
+  </div>
+</Base>

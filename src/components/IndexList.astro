@@ -1,0 +1,97 @@
+---
+export interface IndexItem {
+  name: string;
+  note?: string;
+  when?: string;
+  href?: string;
+  external?: boolean;
+  handle?: boolean;
+  children?: IndexItem[];
+}
+
+interface Props {
+  label: string;
+  labelHref?: string;
+  items: IndexItem[];
+  bare?: boolean;
+  plain?: boolean;
+}
+
+const { label, labelHref, items, bare = false, plain = false } = Astro.props;
+---
+
+<section class="index-section" data-plain={plain ? "" : undefined} data-in>
+  <h2>{labelHref ? <a href={labelHref}>{label}</a> : label}</h2>
+  <ul class="index-list">
+    {
+      items.map((item) => (
+        <li>
+          <div class="line">
+            {item.href ? (
+              <a
+                href={item.href}
+                target={item.external ? "_blank" : undefined}
+                rel={item.external ? "noopener noreferrer" : undefined}
+              >
+                <span class="name">{item.name}</span>
+                {item.note && !bare && (
+                  <>
+                    <span class="comma">, </span>
+                    <span class="note" data-handle={item.handle ? "" : undefined}>{item.note}</span>
+                  </>
+                )}
+              </a>
+            ) : (
+              <span class="line-text">
+                <span class="name">{item.name}</span>
+                {item.note && !bare && (
+                  <>
+                    <span class="comma">, </span>
+                    <span class="note" data-handle={item.handle ? "" : undefined}>{item.note}</span>
+                  </>
+                )}
+              </span>
+            )}
+            {item.when && <span class="when">{item.when}</span>}
+          </div>
+          {item.children && item.children.length > 0 && (
+            <ul class="index-list">
+              {item.children.map((child) => (
+                <li>
+                  <div class="line">
+                    {child.href ? (
+                      <a
+                        href={child.href}
+                        target={child.external ? "_blank" : undefined}
+                        rel={child.external ? "noopener noreferrer" : undefined}
+                      >
+                        <span class="name">{child.name}</span>
+                        {child.note && !bare && (
+                          <>
+                            <span class="comma">, </span>
+                            <span class="note" data-handle={child.handle ? "" : undefined}>{child.note}</span>
+                          </>
+                        )}
+                      </a>
+                    ) : (
+                      <span class="line-text">
+                        <span class="name">{child.name}</span>
+                        {child.note && !bare && (
+                          <>
+                            <span class="comma">, </span>
+                            <span class="note" data-handle={child.handle ? "" : undefined}>{child.note}</span>
+                          </>
+                        )}
+                      </span>
+                    )}
+                    {child.when && <span class="when">{child.when}</span>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+          )}
+        </li>
+      ))
+    }
+  </ul>
+</section>

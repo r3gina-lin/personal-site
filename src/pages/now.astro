@@ -1,0 +1,44 @@
+---
+import Base from "../layouts/Base.astro";
+import IndexList from "../components/IndexList.astro";
+import { principles } from "../data/principles";
+import { questions } from "../data/questions";
+import { site } from "../data/site";
+import { work } from "../data/work";
+---
+
+<Base
+  title="Now"
+  description="What Regina Lin is doing now."
+  current="now"
+>
+  <div class="index">
+    <IndexList
+      label="Now"
+      items={[
+        {
+          name: "This season",
+          note: work.now.body,
+          when: work.now.updated,
+        },
+        {
+          name: "Listening",
+          note: site.listening.title,
+          when: site.listening.year,
+        },
+      ]}
+    />
+    <IndexList
+      label="Questions"
+      bare
+      plain
+      items={questions.map((item) => ({ name: item }))}
+    />
+    <IndexList
+      label="Notes"
+      bare
+      plain
+      items={principles.map((item) => ({ name: item }))}
+    />
+  </div>
+</Base>

@@ -1,0 +1,56 @@
+---
+import Base from "../layouts/Base.astro";
+import IndexList from "../components/IndexList.astro";
+import { books } from "../data/books";
+import { site } from "../data/site";
+import { work } from "../data/work";
+import { formatMonthYear } from "../lib/dates";
+import { getWriting } from "../lib/writing";
+
+const writing = await getWriting();
+const roles = [...work.present, ...work.previous];
+---
+
+<Base current="home" chrome="index">
+  <div class="index">
+    <IndexList
+      label="Work"
+      items={roles.map((item) => ({
+        name: item.title,
+        note: item.detail,
+        when: item.years,
+      }))}
+    />
+    <IndexList
+      label="Writing"
+      bare
+      items={writing.map((entry) => ({
+        name: entry.data.title,
+        href: `/writing/${entry.id}`,
+        when: formatMonthYear(entry.data.date),
+      }))}
+    />
+    <IndexList
+      label="Reading"
+      labelHref="/bookshelf"
+      items={books.map((book) => ({
+        name: book.title,
+        note: book.author,
+      }))}
+    />
+    <IndexList
+      label="Elsewhere"
+      items={[
+        ...site.links.map((link) => ({
+          name: link.label,
+          note: link.handle,
+          href: link.href,
+          external: link.href.startsWith("http"),
+          handle: true,
+        })),
+        { name: "Now", href: "/now" },
+        { name: "Colophon", href: "/colophon" },
+      ]}
+    />
+  </div>
+</Base>
