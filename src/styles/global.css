@@ -676,79 +676,6 @@ h1.site-name,
   }
 }
 
-.chase {
-  position: fixed;
-  inset: 0;
-  z-index: 4;
-  overflow: hidden;
-  pointer-events: none;
-}
-
-.chase-fly,
-.chase-cat {
-  position: absolute;
-  left: 0;
-  top: 0;
-  opacity: 0;
-  will-change: transform, opacity;
-}
-
-.chase-fly {
-  width: 2.45rem;
-}
-
-.chase-cat {
-  width: 4.7rem;
-}
-
-.chase-fly svg,
-.chase-cat svg {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
-.chase-fly .wing {
-  transform-box: fill-box;
-}
-
-.chase-fly .wing-left {
-  transform-origin: 100% 55%;
-}
-
-.chase-fly .wing-right {
-  transform-origin: 0% 55%;
-}
-
-.chase.is-running .wing-left,
-.chase.is-running .wing-right {
-  animation: wing-flap 0.18s ease-in-out infinite alternate;
-}
-
-.chase.is-running .chase-cat svg {
-  animation: cat-bob 0.28s ease-in-out infinite alternate;
-}
-
-@keyframes wing-flap {
-  from { transform: scaleX(1); }
-  to { transform: scaleX(0.62); }
-}
-
-@keyframes cat-bob {
-  from { transform: translateY(0); }
-  to { transform: translateY(-2.5px); }
-}
-
-@media (max-width: 959px) {
-  .chase-fly {
-    width: 1.9rem;
-  }
-
-  .chase-cat {
-    width: 3.7rem;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   * {
     scroll-behavior: auto;
@@ -757,9 +684,5 @@ h1.site-name,
 
   [data-in] {
     animation: none;
-  }
-
-  .chase {
-    display: none;
   }
 }
